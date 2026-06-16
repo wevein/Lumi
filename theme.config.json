@@ -1,0 +1,156 @@
+{
+  "name": "Lumi",
+  "version": "1.0.0",
+  "author": "Lumi Theme Studio",
+  "description": "ثيم عناية بشرة فاخر مصمم خصيصاً لمتاجر منتجات الجمال والعناية",
+  "price": 299,
+  "currency": "SAR",
+  "category": "beauty",
+  "tags": ["عناية", "جمال", "سكين كير", "فاخر", "عربي", "RTL"],
+  "preview_url": "https://lumi-theme.salla.partners",
+  "support_email": "support@lumi-theme.sa",
+  "screenshots": [
+    "screenshots/home.png",
+    "screenshots/product.png",
+    "screenshots/cart.png",
+    "screenshots/login.png"
+  ],
+
+  "settings": {
+    "colors": {
+      "primary":    { "label": "اللون الرئيسي",    "default": "#8B5E52", "type": "color" },
+      "secondary":  { "label": "اللون الثانوي",    "default": "#C4A882", "type": "color" },
+      "background": { "label": "لون الخلفية",      "default": "#FAFAF8", "type": "color" },
+      "text":       { "label": "لون النص",         "default": "#2C1F1A", "type": "color" },
+      "accent":     { "label": "لون التمييز",      "default": "#E8C4B8", "type": "color" }
+    },
+    "typography": {
+      "heading_font": {
+        "label": "خط العناوين",
+        "default": "Playfair Display",
+        "type": "select",
+        "options": ["Playfair Display", "Cairo", "Tajawal", "Amiri"]
+      },
+      "body_font": {
+        "label": "خط النص",
+        "default": "Cairo",
+        "type": "select",
+        "options": ["Cairo", "Tajawal", "IBM Plex Arabic", "Noto Sans Arabic"]
+      }
+    },
+    "header": {
+      "sticky":          { "label": "هيدر ثابت عند التمرير", "default": true,  "type": "checkbox" },
+      "show_topbar":     { "label": "إظهار شريط الثقة",       "default": true,  "type": "checkbox" },
+      "topbar_text":     { "label": "نص شريط الثقة",          "default": "توصيل مجاني للطلبات فوق 150 ريال 🚚", "type": "text" },
+      "show_search":     { "label": "إظهار البحث",            "default": true,  "type": "checkbox" },
+      "show_wishlist":   { "label": "إظهار المفضلة",          "default": true,  "type": "checkbox" }
+    },
+    "hero": {
+      "title":           { "label": "عنوان الهيرو",           "default": "جمالكِ يستحق الأفضل",  "type": "text" },
+      "subtitle":        { "label": "النص التفسيري",          "default": "منتجات مُصاغة بعناية من أجود المكونات الطبيعية", "type": "textarea" },
+      "btn_primary":     { "label": "نص زر رئيسي",           "default": "تسوقي الآن",             "type": "text" },
+      "btn_secondary":   { "label": "نص زر ثانوي",           "default": "روتين العناية",           "type": "text" },
+      "show_stats":      { "label": "إظهار الإحصائيات",      "default": true,                       "type": "checkbox" },
+      "stat1_num":       { "label": "إحصائية 1 — رقم",       "default": "98%",                      "type": "text" },
+      "stat1_label":     { "label": "إحصائية 1 — وصف",       "default": "رضا العميلات",             "type": "text" },
+      "stat2_num":       { "label": "إحصائية 2 — رقم",       "default": "+50K",                     "type": "text" },
+      "stat2_label":     { "label": "إحصائية 2 — وصف",       "default": "عميلة سعيدة",             "type": "text" },
+      "stat3_num":       { "label": "إحصائية 3 — رقم",       "default": "100%",                     "type": "text" },
+      "stat3_label":     { "label": "إحصائية 3 — وصف",       "default": "مكونات طبيعية",           "type": "text" }
+    },
+    "products": {
+      "grid_columns":    { "label": "أعمدة شبكة المنتجات",   "default": 3,    "type": "number", "min": 2, "max": 4 },
+      "show_rating":     { "label": "إظهار التقييمات",       "default": true,  "type": "checkbox" },
+      "show_badge":      { "label": "إظهار بادج المنتج",     "default": true,  "type": "checkbox" },
+      "show_wishlist":   { "label": "إظهار زر المفضلة",      "default": true,  "type": "checkbox" },
+      "hover_effect":    { "label": "تأثير الرفع عند التمرير", "default": true, "type": "checkbox" }
+    },
+    "cart": {
+      "show_upsell":     { "label": "إظهار منتجات مقترحة",   "default": true,  "type": "checkbox" },
+      "show_coupon":     { "label": "إظهار خانة الكوبون",    "default": true,  "type": "checkbox" },
+      "free_ship_text":  { "label": "نص التوصيل المجاني",    "default": "توصيل مجاني للطلبات فوق 150 ريال", "type": "text" }
+    },
+    "footer": {
+      "show_payment":    { "label": "إظهار طرق الدفع",       "default": true,  "type": "checkbox" },
+      "show_social":     { "label": "إظهار السوشيال ميديا",  "default": true,  "type": "checkbox" },
+      "instagram_url":   { "label": "رابط إنستاغرام",        "default": "",    "type": "url" },
+      "twitter_url":     { "label": "رابط تويتر/X",          "default": "",    "type": "url" },
+      "snapchat_url":    { "label": "رابط سناب شات",         "default": "",    "type": "url" },
+      "whatsapp_num":    { "label": "رقم واتساب",            "default": "",    "type": "tel" }
+    }
+  },
+
+  "pages": {
+    "home":    "pages/home/index.twig",
+    "product": "pages/product/index.twig",
+    "cart":    "pages/cart/index.twig",
+    "login":   "pages/auth/login.twig",
+    "register":"pages/auth/register.twig",
+    "orders":  "pages/account/orders.twig",
+    "wishlist":"pages/account/wishlist.twig",
+    "search":  "pages/search/index.twig",
+    "404":     "pages/errors/404.twig"
+  },
+
+  "hooks": [
+    "head:end",
+    "body:start",
+    "header:start",
+    "header:end",
+    "product:single.description.end",
+    "product:single.price.before",
+    "product:single.add-to-cart.after",
+    "cart:summary.start",
+    "cart:summary.end",
+    "footer:start",
+    "footer:end",
+    "body:end"
+  ],
+
+  "demo_products": [
+    {
+      "name": "سيروم الإشراق الذهبي مع فيتامين C",
+      "price": 199,
+      "old_price": 289,
+      "category": "سيروم",
+      "rating": 4.9,
+      "reviews": 2413,
+      "badge": "الأكثر مبيعاً",
+      "emoji": "✨"
+    },
+    {
+      "name": "كريم الترطيب الفائق بالهيالورونيك",
+      "price": 145,
+      "category": "مرطب",
+      "rating": 4.8,
+      "reviews": 184,
+      "emoji": "🧴"
+    },
+    {
+      "name": "تونر ماء الورد المُقطَّر الفاخر",
+      "price": 89,
+      "category": "تونر",
+      "rating": 4.7,
+      "reviews": 97,
+      "badge": "جديد",
+      "emoji": "🌹"
+    },
+    {
+      "name": "قناع الطين الأسود المنقّي",
+      "price": 115,
+      "category": "قناع",
+      "rating": 4.9,
+      "reviews": 213,
+      "emoji": "🌿"
+    },
+    {
+      "name": "بالم الشفاه بزيت الأرغان والعسل",
+      "price": 52,
+      "old_price": 65,
+      "category": "شفاه",
+      "rating": 4.9,
+      "reviews": 326,
+      "emoji": "🌸"
+    }
+  ]
+}

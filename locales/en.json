@@ -1,0 +1,6 @@
+{
+  "general": { "home": "Home", "products": "Products", "cart": "Cart", "search": "Search", "login": "Login", "logout": "Logout", "my_account": "My Account", "wishlist": "Wishlist", "orders": "My Orders" },
+  "product": { "add_to_cart": "Add to Cart", "out_of_stock": "Out of Stock", "price": "Price", "sar": "SAR", "reviews": "Reviews", "description": "Description" },
+  "cart": { "title": "Shopping Cart", "empty": "Your cart is empty", "total": "Total", "checkout": "Checkout", "remove": "Remove", "quantity": "Quantity", "coupon": "Coupon Code", "apply": "Apply" },
+  "footer": { "rights": "All Rights Reserved", "follow_us": "Follow Us" }
+}

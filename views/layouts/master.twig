@@ -1,0 +1,159 @@
+{#
+  lumi-theme/views/layouts/master.twig
+  الليآوت الرئيسي — مشترك بين جميع الصفحات
+#}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ store.name }}{% endblock %} — لومي</title>
+  <meta name="description" content="{% block description %}{{ store.description }}{% endblock %}">
+
+  {# Fonts #}
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  {# Theme CSS #}
+  <link rel="stylesheet" href="{{ 'assets/css/lumi.css' | asset }}">
+
+  {# Salla Components #}
+  {% hook 'head:end' %}
+</head>
+<body>
+
+{% hook 'body:start' %}
+
+{# ══ TOP BAR ══ #}
+{% if settings.header.show_topbar %}
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>{{ settings.header.topbar_text }}</span>
+  </div>
+</div>
+{% endif %}
+
+{# ══ NAVIGATION ══ #}
+<nav class="lumi-nav" id="lumi-nav">
+  <a href="{{ store.url }}" class="nav-logo">
+    {% if store.logo %}
+      <img src="{{ store.logo }}" alt="{{ store.name }}" height="40">
+    {% else %}
+      لُومي<span>.</span>
+    {% endif %}
+  </a>
+
+  <ul class="nav-links">
+    {% for item in menus.header.items %}
+      <li>
+        <a href="{{ item.url }}"
+           class="{{ item.url == current_url ? 'active' : '' }}">
+          {{ item.name }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <div class="nav-actions">
+    {% if settings.header.show_search %}
+    <button class="nav-icon" onclick="salla.search.open()">🔍</button>
+    {% endif %}
+
+    {% if settings.header.show_wishlist %}
+    <button class="nav-icon" onclick="salla.wishlist.toggle()">
+      ♡
+      {% if customer.wishlist_count > 0 %}
+        <span class="nav-count">{{ customer.wishlist_count }}</span>
+      {% endif %}
+    </button>
+    {% endif %}
+
+    <button class="cart-btn" onclick="salla.cart.open()">
+      🛒 السلة
+      <span class="cart-badge" id="cart-count">{{ cart.count ?? 0 }}</span>
+    </button>
+  </div>
+
+  {# Mobile Menu Toggle #}
+  <button class="nav-mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+{# ══ PAGE CONTENT ══ #}
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+{# ══ FOOTER ══ #}
+<footer class="lumi-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="{{ store.url }}" class="nav-logo">لُومي<span>.</span></a>
+      <p>{{ store.description ?? 'نؤمن بأن الجمال الحقيقي يبدأ من العناية الصادقة.' }}</p>
+      {% if settings.footer.show_social %}
+      <div class="footer-social">
+        {% if settings.footer.instagram_url %}
+          <a href="{{ settings.footer.instagram_url }}" class="social-btn" target="_blank">📸</a>
+        {% endif %}
+        {% if settings.footer.twitter_url %}
+          <a href="{{ settings.footer.twitter_url }}" class="social-btn" target="_blank">🐦</a>
+        {% endif %}
+        {% if settings.footer.snapchat_url %}
+          <a href="{{ settings.footer.snapchat_url }}" class="social-btn" target="_blank">👻</a>
+        {% endif %}
+        {% if settings.footer.whatsapp_num %}
+          <a href="https://wa.me/{{ settings.footer.whatsapp_num }}" class="social-btn" target="_blank">💬</a>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+    {% for menu in menus.footer %}
+    <div class="footer-col">
+      <h4>{{ menu.name }}</h4>
+      <ul>
+        {% for item in menu.items %}
+          <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ 'now' | date('Y') }} {{ store.name }}. جميع الحقوق محفوظة.</span>
+    {% if settings.footer.show_payment %}
+    <div class="footer-pay">
+      <span class="pay-badge">Visa</span>
+      <span class="pay-badge">mada</span>
+      <span class="pay-badge">Apple Pay</span>
+      <span class="pay-badge">STC Pay</span>
+    </div>
+    {% endif %}
+  </div>
+</footer>
+
+{# ══ FLOATING CART ══ #}
+<div class="floating-cart" onclick="salla.cart.open()" id="floating-cart">
+  🛒 السلة
+  <div class="fc-badge" id="fc-count">{{ cart.count ?? 0 }}</div>
+  <span>—</span>
+  <strong id="fc-total">{{ cart.total | money }}</strong>
+</div>
+
+{# ══ SCRIPTS ══ #}
+<script src="{{ 'assets/js/lumi.js' | asset }}"></script>
+
+{# Salla Events — تحديث السلة تلقائياً #}
+<script>
+salla.onReady(() => {
+  salla.event.on('cart.updated', (cart) => {
+    document.getElementById('cart-count').textContent = cart.count;
+    document.getElementById('fc-count').textContent   = cart.count;
+    document.getElementById('fc-total').textContent   = cart.total_formatted;
+    document.getElementById('floating-cart').style.display = cart.count > 0 ? 'flex' : 'none';
+  });
+});
+</script>
+
+{% hook 'body:end' %}
+</body>
+</html>

@@ -1,0 +1,92 @@
+{#
+  lumi-theme/views/partials/product-card.twig
+  كرت المنتج — يُستخدم في الرئيسية وصفحة المنتجات
+  المتغيرات: product, featured (boolean)
+#}
+
+<div class="product-card {{ featured ? 'featured' : '' }}">
+
+  <div class="product-img {{ featured ? '' : 'product-img-bg' ~ loop.index }}">
+
+    {# صورة المنتج #}
+    {% if product.image %}
+      <img src="{{ product.thumbnail ?? product.image }}"
+           alt="{{ product.name }}"
+           loading="lazy"
+           style="width:100%;height:100%;object-fit:cover">
+    {% else %}
+      <span style="font-size:{{ featured ? '6rem' : '4rem' }}">🧴</span>
+    {% endif %}
+
+    {# بادج #}
+    {% if product.is_out_of_stock %}
+      <div class="product-badge" style="background:var(--textLight)">نفذ المخزون</div>
+    {% elseif product.sale_price %}
+      <div class="product-badge">
+        خصم {{ ((1 - product.sale_price / product.price) * 100) | round }}%
+      </div>
+    {% elseif product.is_new %}
+      <div class="product-badge">جديد</div>
+    {% elseif product.is_best_seller %}
+      <div class="product-badge">الأكثر مبيعاً</div>
+    {% endif %}
+
+    {# زر المفضلة #}
+    {% if settings.products.show_wishlist %}
+    <button class="product-fav"
+            onclick="salla.wishlist.toggle({{ product.id }}); event.preventDefault();"
+            data-product-id="{{ product.id }}">
+      ♡
+    </button>
+    {% endif %}
+
+  </div>
+
+  <div class="product-info">
+    <div class="product-cat-tag">{{ product.category.name ?? 'منتج' }}</div>
+    <div class="product-name">{{ product.name }}</div>
+
+    {% if not featured %}
+      <div class="product-desc">{{ product.short_description | striptags | slice(0, 80) }}...</div>
+    {% else %}
+      <div class="product-desc">{{ product.short_description | striptags | slice(0, 160) }}...</div>
+    {% endif %}
+
+    {# تقييمات #}
+    {% if settings.products.show_rating and product.rating %}
+    <div class="product-stars">
+      {% for i in 1..5 %}{{ i <= product.rating ? '★' : '☆' }}{% endfor %}
+      <span>({{ product.reviews_count ?? 0 }})</span>
+    </div>
+    {% endif %}
+
+    <div class="product-footer">
+      <div>
+        {% if product.sale_price %}
+          <span class="product-price-old">{{ product.price | money }}</span>
+          <span class="product-price">{{ product.sale_price | money }}</span>
+        {% else %}
+          <span class="product-price">{{ product.price | money }}</span>
+        {% endif %}
+      </div>
+
+      {% if not featured %}
+        <button class="add-btn"
+                onclick="salla.cart.addItem({{ product.id }}); event.preventDefault();"
+                {{ product.is_out_of_stock ? 'disabled' : '' }}>
+          {{ product.is_out_of_stock ? 'نفذ' : '+ أضيفي' }}
+        </button>
+      {% endif %}
+    </div>
+
+    {% if featured %}
+      <button class="add-btn"
+              style="margin-top:16px;width:100%;justify-content:center"
+              onclick="salla.cart.addItem({{ product.id }}); event.preventDefault();"
+              {{ product.is_out_of_stock ? 'disabled' : '' }}>
+        🛒 {{ product.is_out_of_stock ? 'نفذ المخزون' : 'أضيفي للسلة' }}
+      </button>
+    {% endif %}
+  </div>
+
+</div>

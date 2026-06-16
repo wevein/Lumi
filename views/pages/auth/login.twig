@@ -1,0 +1,211 @@
+{#
+  lumi-theme/views/pages/auth/login.twig
+  صفحة تسجيل الدخول والتسجيل
+#}
+{% extends 'layouts/master.twig' %}
+{% block title %}تسجيل الدخول{% endblock %}
+
+{% block content %}
+<div class="auth-bg">
+
+  {# ── VISUAL SIDE ── #}
+  <div class="auth-visual">
+    <div class="visual-circles">
+      <div class="vc vc1"></div><div class="vc vc2"></div><div class="vc vc3"></div>
+    </div>
+    <div class="visual-logo">لُومي<span>.</span></div>
+    <div class="visual-tagline">"جمالكِ رحلة،<br>ونحن معكِ كل خطوة"</div>
+    <ul class="visual-features">
+      <li class="vf-item"><div class="vf-icon">✨</div> وصول حصري للعروض والمنتجات الجديدة</li>
+      <li class="vf-item"><div class="vf-icon">📦</div> تتبع طلباتك بسهولة وسرعة</li>
+      <li class="vf-item"><div class="vf-icon">♡</div> احفظي منتجاتك المفضلة</li>
+      <li class="vf-item"><div class="vf-icon">🎁</div> نقاط مكافآت على كل عملية شراء</li>
+    </ul>
+  </div>
+
+  {# ── FORM SIDE ── #}
+  <div class="auth-form-side">
+    <div class="auth-box">
+      <a href="{{ store.url }}" class="auth-nav-back">← العودة للمتجر</a>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login',this)">تسجيل الدخول</button>
+        <button class="auth-tab" onclick="switchTab('register',this)">حساب جديد</button>
+      </div>
+
+      {# Flash messages #}
+      {% if errors %}
+        <div style="background:rgba(201,149,127,.15);border:1px solid var(--roseDark);border-radius:12px;padding:12px 16px;margin-bottom:1.5rem;font-size:.85rem;color:var(--roseDark)">
+          {% for error in errors %}{{ error }}<br>{% endfor %}
+        </div>
+      {% endif %}
+
+      {# ── LOGIN FORM ── #}
+      <div id="login-form">
+        <h2 class="auth-title">أهلاً بعودتك ✦</h2>
+        <p class="auth-sub">سجّلي دخولك واستمتعي بتجربة تسوق مميزة</p>
+
+        <div class="social-login">
+          <salla-login-with-apple class="social-btn">📱 Apple</salla-login-with-apple>
+          <salla-login-with-google class="social-btn">🌐 Google</salla-login-with-google>
+          <salla-login-with-twitter class="social-btn">💬 واتساب</salla-login-with-twitter>
+        </div>
+        <div class="divider">أو بالبريد الإلكتروني</div>
+
+        <salla-form action="{{ urls.login }}" method="POST">
+          <input type="hidden" name="_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="redirect" value="{{ redirect ?? urls.account }}">
+
+          <div class="form-group">
+            <label>البريد الإلكتروني أو الجوال</label>
+            <div class="input-wrap">
+              <input class="form-input" type="text" name="email" placeholder="example@email.com" required autocomplete="email">
+              <span class="input-icon">📧</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <div class="input-wrap">
+              <input class="form-input" type="password" name="password" id="login-pwd" placeholder="••••••••" required>
+              <button type="button" class="eye-btn" onclick="togglePwd('login-pwd',this)">👁️</button>
+            </div>
+          </div>
+
+          <div class="forgot">
+            <a href="{{ urls.forgot_password }}">نسيتِ كلمة المرور؟</a>
+          </div>
+
+          <button type="submit" class="submit-btn">🔑 تسجيل الدخول</button>
+        </salla-form>
+
+        <div class="switch-text">
+          ليس لديكِ حساب؟
+          <a href="#" onclick="switchTabByName('register')">أنشئي حساباً الآن</a>
+        </div>
+      </div>
+
+      {# ── REGISTER FORM ── #}
+      <div id="register-form" style="display:none">
+        <h2 class="auth-title">انضمي لعائلة لومي ✦</h2>
+        <p class="auth-sub">أنشئي حسابك واحصلي على خصم 15% على أول طلب 🎁</p>
+
+        <div class="social-login">
+          <salla-login-with-apple class="social-btn">📱 Apple</salla-login-with-apple>
+          <salla-login-with-google class="social-btn">🌐 Google</salla-login-with-google>
+        </div>
+        <div class="divider">أو بالبريد الإلكتروني</div>
+
+        <salla-form action="{{ urls.register }}" method="POST">
+          <input type="hidden" name="_token" value="{{ csrf_token() }}">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>الاسم الأول</label>
+              <input class="form-input" type="text" name="first_name" placeholder="سارة" required>
+            </div>
+            <div class="form-group">
+              <label>الاسم الأخير</label>
+              <input class="form-input" type="text" name="last_name" placeholder="المطيري" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <div class="input-wrap">
+              <input class="form-input" type="email" name="email" placeholder="example@email.com" required>
+              <span class="input-icon">📧</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>رقم الجوال</label>
+            <div class="input-wrap">
+              <input class="form-input" type="tel" name="mobile" placeholder="05X XXX XXXX" required>
+              <span class="input-icon">📱</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <div class="input-wrap">
+              <input class="form-input" type="password" name="password" id="reg-pwd"
+                     placeholder="8 أحرف على الأقل" minlength="8" required
+                     oninput="checkStrength(this.value)">
+              <button type="button" class="eye-btn" onclick="togglePwd('reg-pwd',this)">👁️</button>
+            </div>
+            <div class="pwd-strength">
+              <div class="pwd-bar" id="b1"></div>
+              <div class="pwd-bar" id="b2"></div>
+              <div class="pwd-bar" id="b3"></div>
+              <div class="pwd-bar" id="b4"></div>
+            </div>
+            <div class="pwd-label" id="pwd-label">أدخلي كلمة المرور</div>
+          </div>
+
+          <div class="form-group">
+            <label>تأكيد كلمة المرور</label>
+            <input class="form-input" type="password" name="password_confirmation" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">
+              أوافق على <a href="{{ urls.terms }}">شروط الاستخدام</a>
+              و<a href="{{ urls.privacy }}">سياسة الخصوصية</a>
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            🌟 إنشاء الحساب والحصول على الخصم
+          </button>
+        </salla-form>
+
+        <div class="switch-text">
+          لديكِ حساب؟ <a href="#" onclick="switchTabByName('login')">سجّلي دخولك</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(tab, btn) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('login-form').style.display    = tab === 'login'    ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+}
+function switchTabByName(tab) {
+  const tabs = document.querySelectorAll('.auth-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  tabs[tab === 'login' ? 0 : 1].classList.add('active');
+  document.getElementById('login-form').style.display    = tab === 'login'    ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+}
+function togglePwd(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+}
+function checkStrength(val) {
+  const bars = ['b1','b2','b3','b4'].map(id => document.getElementById(id));
+  const label = document.getElementById('pwd-label');
+  bars.forEach(b => b.className = 'pwd-bar');
+  if (!val) { label.textContent = 'أدخلي كلمة المرور'; return; }
+  let s = 0;
+  if (val.length >= 8) s++;
+  if (/[A-Z]/.test(val)) s++;
+  if (/[0-9]/.test(val)) s++;
+  if (/[^A-Za-z0-9]/.test(val)) s++;
+  for (let i = 0; i < s; i++) bars[i].classList.add(s <= 1 ? 'weak' : s <= 2 ? 'med' : 'strong');
+  label.textContent = ['','ضعيفة','متوسطة','قوية','قوية جداً ✓'][s] || '';
+  label.style.color = s <= 1 ? 'var(--roseDark)' : s <= 2 ? 'var(--gold)' : '#3D7A3D';
+}
+
+{# Auto-switch to register tab if URL has ?tab=register #}
+if (window.location.search.includes('tab=register')) switchTabByName('register');
+</script>
+{% endblock %}

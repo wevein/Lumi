@@ -1,0 +1,205 @@
+{#
+  lumi-theme/views/pages/home.twig
+  الصفحة الرئيسية
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block title %}الرئيسية{% endblock %}
+
+{% block content %}
+
+{# ══ HERO ══ #}
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ {{ settings.hero.eyebrow ?? 'عناية فاخرة بتراكيب طبيعية' }}</div>
+    <h1>{{ settings.hero.title ?? 'جمالكِ يستحق الأفضل' | nl2br }}</h1>
+    <p>{{ settings.hero.subtitle ?? 'منتجات مُصاغة بعناية من أجود المكونات الطبيعية' }}</p>
+    <div class="hero-cta">
+      <a href="{{ urls.products }}" class="btn-primary">🌿 {{ settings.hero.btn_primary ?? 'تسوقي الآن' }}</a>
+      <a href="{{ urls.categories }}" class="btn-outline">{{ settings.hero.btn_secondary ?? 'روتين العناية' }}</a>
+    </div>
+
+    {% if settings.hero.show_stats %}
+    <div class="hero-stats">
+      <div><div class="stat-num">{{ settings.hero.stat1_num ?? '98%' }}</div><div class="stat-label">{{ settings.hero.stat1_label ?? 'رضا العميلات' }}</div></div>
+      <div><div class="stat-num">{{ settings.hero.stat2_num ?? '+50K' }}</div><div class="stat-label">{{ settings.hero.stat2_label ?? 'عميلة سعيدة' }}</div></div>
+      <div><div class="stat-num">{{ settings.hero.stat3_num ?? '100%' }}</div><div class="stat-label">{{ settings.hero.stat3_label ?? 'مكونات طبيعية' }}</div></div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      {% if settings.hero.image %}
+        <img src="{{ settings.hero.image }}" alt="لومي">
+      {% else %}
+        <div class="hero-img-placeholder">
+          <div class="bottle-svg">🧴</div>
+          <p>{{ store.name }}</p>
+        </div>
+      {% endif %}
+    </div>
+    <div class="hero-badge">
+      <span class="badge-icon">✨</span>
+      <div>
+        <div class="badge-text">خالٍ من البارابين</div>
+        <div class="badge-sub">آمن للبشرة الحساسة</div>
+      </div>
+    </div>
+    <div class="hero-badge2">
+      <div class="b2-num">★ {{ store.rating ?? '4.9' }}</div>
+      <div style="font-size:.7rem;opacity:.8">+{{ store.reviews_count ?? '2,400' }} تقييم</div>
+    </div>
+  </div>
+</section>
+
+{# ══ TRUST BAR ══ #}
+{% hook 'home:trust-bar.before' %}
+<div class="trust-bar">
+  <div class="trust-item"><span class="t-icon">🚚</span> {{ settings.cart.free_ship_text ?? 'توصيل مجاني فوق 150 ريال' }}</div>
+  <div class="trust-item"><span class="t-icon">♻️</span> تغليف صديق للبيئة</div>
+  <div class="trust-item"><span class="t-icon">🌿</span> خالٍ من المواد الضارة</div>
+  <div class="trust-item"><span class="t-icon">↩️</span> إرجاع مجاني خلال 14 يوم</div>
+  <div class="trust-item"><span class="t-icon">🔒</span> دفع آمن 100%</div>
+</div>
+{% hook 'home:trust-bar.after' %}
+
+{# ══ CATEGORIES ══ #}
+{% set cats = store.categories | slice(0, 4) %}
+{% if cats | length > 0 %}
+<section class="categories">
+  <div class="section-header">
+    <span class="section-eye">تسوقي حسب الفئة</span>
+    <h2>كل ما تحتاجينه<br>في مكان واحد</h2>
+  </div>
+  <div class="cat-grid">
+    {% for cat in cats %}
+    <a href="{{ cat.url }}" class="cat-card">
+      <div class="cat-bg cat-bg-{{ loop.index }}">
+        {% if cat.image %}
+          <img src="{{ cat.image }}" alt="{{ cat.name }}" style="width:100%;height:100%;object-fit:cover">
+        {% else %}
+          {{ ['🧴','✨','🌿','🌸'][loop.index0] }}
+        {% endif %}
+      </div>
+      <div class="cat-overlay"><span>← تصفحي المجموعة</span></div>
+      <div class="cat-label">{{ cat.name }}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# ══ FEATURED PRODUCTS ══ #}
+{% hook 'home:products.before' %}
+<section class="products-section">
+  <div class="section-header">
+    <span class="section-eye">الأكثر مبيعاً</span>
+    <h2>المنتجات المميزة</h2>
+    <p>اخترناها لك بعناية — فعّالة، آمنة، وتستحق كل ريال</p>
+  </div>
+
+  <div class="products-grid">
+    {% set products = store.products.featured | slice(0, 5) %}
+    {% for product in products %}
+      {% include 'partials/product-card.twig' with {
+        product: product,
+        featured: loop.first
+      } %}
+    {% else %}
+      <p style="color:var(--textLight);text-align:center;grid-column:span 3;padding:3rem">لا توجد منتجات مميزة حالياً</p>
+    {% endfor %}
+  </div>
+
+  <div style="text-align:center;margin-top:3rem">
+    <a href="{{ urls.products }}" class="btn-outline">عرض جميع المنتجات ←</a>
+  </div>
+</section>
+{% hook 'home:products.after' %}
+
+{# ══ RITUAL SECTION ══ #}
+<section class="ritual-section">
+  <div class="ritual-grid">
+    <div class="ritual-content">
+      <span class="section-eye" style="color:var(--gold)">روتين العناية</span>
+      <h2>خطوات إشراقتك<br>اليومية</h2>
+      <p>روتين بسيط ومُجرَّب، صُمِّم خصيصاً لتحقيق أفضل النتائج مع {{ store.name }}.</p>
+      <ul class="ritual-steps">
+        <li class="ritual-step"><div class="step-num">١</div><div class="step-info"><h4>التنظيف اللطيف</h4><p>ابدئي بغسول خالٍ من الكبريتات لإزالة الشوائب دون تجفيف</p></div></li>
+        <li class="ritual-step"><div class="step-num">٢</div><div class="step-info"><h4>التونر المُتوازن</h4><p>أعيدي توازن البشرة وافتحي المسام لاستقبال أفضل</p></div></li>
+        <li class="ritual-step"><div class="step-num">٣</div><div class="step-info"><h4>السيروم المركّز</h4><p>نقطتان تكفيان لعلاج مستهدف وإشراق ملموس</p></div></li>
+        <li class="ritual-step"><div class="step-num">٤</div><div class="step-info"><h4>الترطيب والحماية</h4><p>اختمي روتينك بكريم يُغذي ويحمي طوال اليوم</p></div></li>
+      </ul>
+    </div>
+    <div class="ritual-visual">
+      <div class="ritual-card rc1"><span>🌅</span><div class="rc-label">روتين الصباح</div></div>
+      <div class="ritual-card rc2"><span>🌙</span><div class="rc-label">روتين الليل</div></div>
+      <div class="ritual-card rc3"><span>💆‍♀️</span><div class="rc-label">روتين أسبوعي</div></div>
+    </div>
+  </div>
+</section>
+
+{# ══ INGREDIENTS ══ #}
+<section class="ingredients-section">
+  <div class="section-header">
+    <span class="section-eye">مكوناتنا</span>
+    <h2>الطبيعة في قلب كل منتج</h2>
+    <p>نختار كل مكوّن بدقة ومسؤولية</p>
+  </div>
+  <div class="ingr-grid">
+    <div class="ingr-card"><div class="ingr-icon">🌹</div><h3>زيت الورد</h3><p>يُجدد الخلايا ويمنح البشرة توهجاً طبيعياً</p></div>
+    <div class="ingr-card"><div class="ingr-icon">🌿</div><h3>حمض الهيالورونيك</h3><p>يحتجز الرطوبة ويملأ الخطوط الدقيقة</p></div>
+    <div class="ingr-card"><div class="ingr-icon">☀️</div><h3>فيتامين C المستقر</h3><p>يُوحّد لون البشرة ويحارب البقع الداكنة</p></div>
+    <div class="ingr-card"><div class="ingr-icon">🫚</div><h3>زيت الأرغان</h3><p>كنز المغرب للترطيب العميق وتغذية الجلد</p></div>
+  </div>
+</section>
+
+{# ══ REVIEWS ══ #}
+{% set reviews = store.reviews | slice(0, 3) %}
+{% if reviews | length > 0 %}
+<section class="testimonials">
+  <div class="section-header">
+    <span class="section-eye">آراء عميلاتنا</span>
+    <h2>قالوا عن {{ store.name }}</h2>
+  </div>
+  <div class="reviews-grid">
+    {% for review in reviews %}
+    <div class="review-card {{ loop.index == 2 ? 'highlight' : '' }}">
+      <div class="review-quote">"</div>
+      <div class="review-stars">{{ '★' | repeat(review.rating) }}</div>
+      <div class="review-text">{{ review.body }}</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar av{{ loop.index }}">
+          {% if review.customer.avatar %}
+            <img src="{{ review.customer.avatar }}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">
+          {% else %}
+            👩
+          {% endif %}
+        </div>
+        <div>
+          <div class="reviewer-name">{{ review.customer.name }}</div>
+          <div class="reviewer-sub">✓ عميلة موثّقة</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# ══ NEWSLETTER ══ #}
+<section class="newsletter">
+  <span class="section-eye">كوني أول من يعرف</span>
+  <h2>احصلي على 15% خصم<br>على أول طلب</h2>
+  <p>اشتركي في قائمتنا البريدية وكوني أول من يعرف عن العروض</p>
+  <salla-newsletter>
+    <div class="email-form">
+      <input type="email" name="email" placeholder="بريدك الإلكتروني..." required>
+      <button type="submit">اشتركي الآن</button>
+    </div>
+  </salla-newsletter>
+  <div class="nl-note">لن نُرسل لك رسائل مزعجة، وعدنا ✓</div>
+</section>
+
+{% endhook %}
+{% endblock %}

@@ -1,0 +1,207 @@
+{#
+  lumi-theme/views/pages/cart.twig
+  صفحة السلة
+#}
+{% extends 'layouts/master.twig' %}
+
+{% block title %}سلة التسوق{% endblock %}
+
+{% block content %}
+
+<div class="page-wrap">
+  <h1 class="page-title">سلة التسوق 🛒</h1>
+  <p class="page-sub">
+    {% if cart.items | length > 0 %}
+      {{ cart.count }} منتج في سلتك — أنتِ على بُعد خطوة واحدة من إشراقتك!
+    {% else %}
+      سلتك فارغة حالياً
+    {% endif %}
+  </p>
+
+  {% if cart.items | length > 0 %}
+
+  <div class="cart-layout">
+
+    {# ── ITEMS ── #}
+    <div>
+      <div class="cart-items">
+        <div class="cart-header">
+          <h3>منتجاتي ({{ cart.count }})</h3>
+          <button class="clear-btn" onclick="salla.cart.clear()">🗑️ إفراغ السلة</button>
+        </div>
+
+        {% hook 'cart:items.start' %}
+
+        {% for item in cart.items %}
+        <div class="cart-item" id="item-{{ item.id }}">
+          <a href="{{ item.product.url }}">
+            <div class="item-img ii{{ loop.index <= 3 ? loop.index : 1 }}">
+              {% if item.product.image %}
+                <img src="{{ item.product.thumbnail ?? item.product.image }}"
+                     alt="{{ item.product.name }}"
+                     style="width:100%;height:100%;object-fit:cover;border-radius:14px">
+              {% else %}🧴{% endif %}
+            </div>
+          </a>
+
+          <div class="item-details">
+            <div class="item-cat">{{ item.product.category.name ?? 'منتج' }}</div>
+            <div class="item-name">{{ item.product.name }}</div>
+            {% if item.option %}
+              <div class="item-variant">{{ item.option.name }}: {{ item.option.value }}</div>
+            {% endif %}
+          </div>
+
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.8rem">
+            <div class="item-price">
+              {{ (item.price * item.quantity) | money }}
+            </div>
+            <div class="item-actions">
+              <div class="qty-box">
+                <button class="qty-b"
+                        onclick="salla.cart.updateItem({{ item.id }}, {quantity: {{ item.quantity - 1 }}})">−</button>
+                <span class="qty-n">{{ item.quantity }}</span>
+                <button class="qty-b"
+                        onclick="salla.cart.updateItem({{ item.id }}, {quantity: {{ item.quantity + 1 }}})">+</button>
+              </div>
+              <button class="del-btn"
+                      onclick="salla.cart.removeItem({{ item.id }})"
+                      title="حذف">🗑️</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+
+        {% hook 'cart:items.end' %}
+
+        {# COUPON #}
+        {% if settings.cart.show_coupon %}
+        <div class="coupon-bar">
+          <input class="coupon-input" type="text" id="coupon-input" placeholder="كود الخصم...">
+          <button class="coupon-btn" onclick="applyCoupon()">تطبيق الكود</button>
+        </div>
+        {% endif %}
+      </div>
+
+      {# UPSELL #}
+      {% if settings.cart.show_upsell %}
+      {% set upsell = store.products.featured | slice(0, 3) %}
+      {% if upsell | length > 0 %}
+      <div class="upsell">
+        <h3>✦ أضيفي لروتينك</h3>
+        <div class="upsell-grid">
+          {% for p in upsell %}
+          <div class="upsell-card">
+            <div class="ups-img ui{{ loop.index }}">
+              {% if p.image %}
+                <img src="{{ p.thumbnail ?? p.image }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover">
+              {% else %}🌿{% endif %}
+            </div>
+            <div class="ups-info">
+              <div class="ups-name">{{ p.name | slice(0, 30) }}{% if p.name | length > 30 %}...{% endif %}</div>
+              <div class="ups-price">{{ p.sale_price ?? p.price | money }}</div>
+              <button class="ups-add" onclick="salla.cart.addItem({{ p.id }})">+ أضيفي</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% endif %}
+    </div>
+
+    {# ── SUMMARY ── #}
+    <div class="cart-summary">
+      {% hook 'cart:summary.start' %}
+
+      <div class="summary-title">ملخص الطلب ✦</div>
+
+      {# Free shipping indicator #}
+      {% set free_ship_threshold = 150 %}
+      {% if cart.subtotal >= free_ship_threshold %}
+        <div class="summary-promo">🎉 رائع! أنتِ مؤهلة للتوصيل المجاني</div>
+      {% else %}
+        {% set remaining = free_ship_threshold - cart.subtotal %}
+        <div class="summary-promo" style="background:rgba(196,168,130,.1);border-color:rgba(196,168,130,.4);color:var(--brown)">
+          🚚 أضيفي {{ remaining | money }} للحصول على توصيل مجاني
+        </div>
+      {% endif %}
+
+      <div class="summary-row">
+        <span class="label">المجموع الفرعي</span>
+        <span class="val">{{ cart.subtotal | money }}</span>
+      </div>
+
+      {% if cart.discount > 0 %}
+      <div class="summary-row discount">
+        <span class="label">الخصم</span>
+        <span class="val">− {{ cart.discount | money }}</span>
+      </div>
+      {% endif %}
+
+      <div class="summary-row">
+        <span class="label">الشحن</span>
+        <span class="val" style="{{ cart.subtotal >= free_ship_threshold ? 'color:#3D7A3D' : '' }}">
+          {{ cart.subtotal >= free_ship_threshold ? 'مجاني 🎁' : (cart.shipping | money) }}
+        </span>
+      </div>
+
+      {% if cart.tax > 0 %}
+      <div class="summary-row">
+        <span class="label">ضريبة القيمة المضافة 15%</span>
+        <span class="val">{{ cart.tax | money }}</span>
+      </div>
+      {% endif %}
+
+      <hr class="summary-divider">
+
+      <div class="summary-total">
+        <span class="total-label">الإجمالي</span>
+        <span class="total-val">{{ cart.total | money }}</span>
+      </div>
+
+      <a href="{{ urls.checkout }}" class="checkout-btn">
+        🔒 إتمام الطلب الآن
+      </a>
+      <a href="{{ urls.products }}" class="continue-btn">← متابعة التسوق</a>
+
+      <div class="pay-methods">
+        <span class="pay-m">💳 Visa</span>
+        <span class="pay-m">🟢 mada</span>
+        <span class="pay-m"> Apple Pay</span>
+        <span class="pay-m">📱 STC Pay</span>
+      </div>
+
+      {% hook 'cart:summary.end' %}
+    </div>
+
+  </div>
+
+  {% else %}
+
+  {# EMPTY CART #}
+  <div style="text-align:center;padding:5rem 2rem;background:var(--white);border-radius:24px;max-width:500px;margin:0 auto">
+    <div style="font-size:4rem;margin-bottom:1rem">🛒</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brownDeep);margin-bottom:.8rem">سلتك فارغة حالياً</h3>
+    <p style="color:var(--textLight);margin-bottom:2rem">اكتشفي منتجاتنا الفاخرة واملئي سلتك بما يناسبكِ</p>
+    <a href="{{ urls.products }}" class="btn-primary">🌿 تسوقي الآن</a>
+  </div>
+
+  {% endif %}
+</div>
+
+<script>
+function applyCoupon() {
+  const code = document.getElementById('coupon-input').value.trim();
+  if (!code) return;
+  salla.cart.addCoupon(code)
+    .then(() => { alert('تم تطبيق الكود بنجاح ✅'); })
+    .catch(() => { alert('الكود غير صحيح أو منتهي الصلاحية'); });
+}
+
+salla.onReady(() => {
+  salla.event.on('cart.updated', () => location.reload());
+});
+</script>
+
+{% endblock %}

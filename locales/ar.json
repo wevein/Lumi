@@ -1,0 +1,6 @@
+{
+  "general": { "home": "الرئيسية", "products": "المنتجات", "cart": "السلة", "search": "بحث", "login": "تسجيل الدخول", "logout": "تسجيل الخروج", "my_account": "حسابي", "wishlist": "المفضلة", "orders": "طلباتي" },
+  "product": { "add_to_cart": "أضف للسلة", "out_of_stock": "نفذت الكمية", "price": "السعر", "sar": "ر.س", "reviews": "التقييمات", "description": "الوصف" },
+  "cart": { "title": "سلة التسوق", "empty": "سلتك فارغة", "total": "الإجمالي", "checkout": "إتمام الشراء", "remove": "حذف", "quantity": "الكمية", "coupon": "كود الخصم", "apply": "تطبيق" },
+  "footer": { "rights": "جميع الحقوق محفوظة", "follow_us": "تابعونا" }
+}

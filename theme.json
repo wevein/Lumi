@@ -1,0 +1,52 @@
+{
+  "name": "Lumi",
+  "version": "1.0.0",
+  "author": "Lumi Theme",
+  "description": "ثيم عناية بشرة فاخر مصمم خصيصاً لمتاجر الجمال والعناية",
+  "price": 299,
+  "currency": "SAR",
+  "category": "beauty",
+  "support_email": "support@lumi-theme.sa",
+  "settings": {
+    "colors": {
+      "primary":    { "label": "اللون الرئيسي",  "default": "#8B5E52", "type": "color" },
+      "secondary":  { "label": "اللون الثانوي",  "default": "#C4A882", "type": "color" },
+      "background": { "label": "لون الخلفية",    "default": "#FAFAF8", "type": "color" }
+    },
+    "header": {
+      "show_topbar":   { "label": "إظهار شريط الثقة",   "default": true, "type": "checkbox" },
+      "topbar_text":   { "label": "نص شريط الثقة",      "default": "توصيل مجاني للطلبات فوق 150 ريال 🚚", "type": "text" },
+      "show_search":   { "label": "إظهار البحث",        "default": true, "type": "checkbox" },
+      "show_wishlist": { "label": "إظهار المفضلة",      "default": true, "type": "checkbox" }
+    },
+    "hero": {
+      "title":       { "label": "عنوان الهيرو",      "default": "جمالكِ يستحق الأفضل", "type": "text" },
+      "subtitle":    { "label": "النص التفسيري",     "default": "منتجات مُصاغة بعناية من أجود المكونات الطبيعية", "type": "textarea" },
+      "btn_primary": { "label": "نص الزر الرئيسي",  "default": "تسوقي الآن", "type": "text" },
+      "show_stats":  { "label": "إظهار الإحصائيات", "default": true, "type": "checkbox" },
+      "stat1_num":   { "label": "إحصائية 1",        "default": "98%",  "type": "text" },
+      "stat1_label": { "label": "وصف إحصائية 1",    "default": "رضا العميلات", "type": "text" },
+      "stat2_num":   { "label": "إحصائية 2",        "default": "+50K", "type": "text" },
+      "stat2_label": { "label": "وصف إحصائية 2",    "default": "عميلة سعيدة", "type": "text" },
+      "stat3_num":   { "label": "إحصائية 3",        "default": "100%", "type": "text" },
+      "stat3_label": { "label": "وصف إحصائية 3",    "default": "مكونات طبيعية", "type": "text" }
+    },
+    "products": {
+      "show_rating":   { "label": "إظهار التقييمات", "default": true, "type": "checkbox" },
+      "show_wishlist": { "label": "إظهار المفضلة",   "default": true, "type": "checkbox" }
+    },
+    "cart": {
+      "show_upsell":      { "label": "منتجات مقترحة في السلة", "default": true, "type": "checkbox" },
+      "show_coupon":      { "label": "خانة كود الخصم",         "default": true, "type": "checkbox" },
+      "free_ship_text":   { "label": "نص التوصيل المجاني",     "default": "توصيل مجاني فوق 150 ريال", "type": "text" }
+    },
+    "footer": {
+      "show_payment":  { "label": "إظهار طرق الدفع",      "default": true, "type": "checkbox" },
+      "show_social":   { "label": "إظهار السوشيال ميديا", "default": true, "type": "checkbox" },
+      "instagram_url": { "label": "رابط إنستاغرام",       "default": "", "type": "url" },
+      "twitter_url":   { "label": "رابط تويتر",           "default": "", "type": "url" },
+      "snapchat_url":  { "label": "رابط سناب شات",        "default": "", "type": "url" },
+      "whatsapp_num":  { "label": "رقم واتساب",           "default": "", "type": "tel" }
+    }
+  }
+}
